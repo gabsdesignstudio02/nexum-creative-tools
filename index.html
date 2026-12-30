@@ -4,156 +4,327 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Generador gratuito de armonías cromáticas para diseñadores.">
 <title>Nexum Color Studio</title>
 <style>
+:root{
+  --bg:#0b0b0b;
+  --panel:#151515;
+  --line:#292929;
+  --green:#6fff00;
+  --muted:#929292;
+}
 *{box-sizing:border-box}
 body{
-  margin:0;background:#090909;color:#f5f5f5;
-  font-family:Arial,sans-serif;min-height:100vh;
+  margin:0;background:var(--bg);color:#f5f5f5;
+  font-family:Inter,Arial,sans-serif;
 }
 header{
-  padding:30px 7%;border-bottom:1px solid #252525;
+  padding:23px 7%;border-bottom:1px solid var(--line);
   display:flex;justify-content:space-between;align-items:center;
 }
-.logo{font-size:21px;font-weight:800;letter-spacing:-1px}
-.logo span{color:#6fff00}
-header small{color:#888}
-main{max-width:1100px;margin:65px auto;padding:0 25px}
-h1{font-size:clamp(35px,6vw,65px);letter-spacing:-3px;margin:0 0 12px}
-h1 span{color:#6fff00}
-.intro{color:#999;line-height:1.6;margin-bottom:35px}
-.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
-button{
-  border:0;padding:14px 20px;border-radius:7px;
-  cursor:pointer;font-weight:700;font-size:14px;
+.logo{font-weight:900;font-size:21px;letter-spacing:-1px}
+.logo span{color:var(--green)}
+.tag{font-size:11px;color:var(--muted);letter-spacing:2px}
+main{max-width:1120px;margin:65px auto;padding:0 25px}
+h1{font-size:clamp(40px,7vw,72px);letter-spacing:-4px;margin:0}
+h1 span{color:var(--green)}
+.subtitle{color:var(--muted);line-height:1.7;max-width:600px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:22px;margin-top:35px;
 }
-.primary{background:#6fff00;color:#090909}
-.secondary{background:#202020;color:white;border:1px solid #333}
+.controls{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+label{display:block;font-size:12px;color:#aaa;margin-bottom:10px}
+select,input,button{
+  font:inherit;border-radius:7px;
+}
+select{
+  width:100%;padding:13px;background:#222;
+  color:white;border:1px solid #393939;
+}
+.color-control{display:flex;gap:12px;align-items:center}
+input[type=color]{
+  width:52px;height:43px;padding:3px;
+  background:#222;border:1px solid #393939;cursor:pointer;
+}
+.color-value{color:white;font-weight:bold;font-size:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+button{
+  padding:13px 17px;border:0;font-weight:700;
+  cursor:pointer;transition:.2s;
+}
+button:hover{transform:translateY(-2px)}
+.primary{background:var(--green);color:#101010}
+.secondary{background:#262626;color:white;border:1px solid #383838}
 .palette{
   display:grid;grid-template-columns:repeat(5,1fr);
-  gap:12px;
+  gap:12px;margin-top:30px;
 }
 .swatch{
-  height:270px;border-radius:9px;overflow:hidden;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  position:relative;
+  min-width:0;height:285px;border-radius:9px;
+  display:flex;align-items:flex-end;overflow:hidden;
 }
 .swatch-info{
-  background:rgba(0,0,0,.75);padding:15px;
-  display:flex;justify-content:space-between;align-items:center;
+  width:100%;padding:13px 10px;
+  background:rgba(0,0,0,.78);
 }
-.hex{font-weight:800;letter-spacing:1px}
-.lock{background:transparent;color:white;padding:5px}
-.swatch button{color:white}
-.hint{color:#777;font-size:13px;margin-top:25px}
+.swatch-top{display:flex;align-items:center;justify-content:space-between}
+.hex{font-size:14px;font-weight:800;cursor:pointer}
+.lock{
+  padding:5px 8px;background:#292929;
+  color:white;border:1px solid #444;font-size:12px;
+}
+.color-name{font-size:10px;color:#bbb;margin-top:7px}
+.hint{color:var(--muted);font-size:12px;line-height:1.6;margin-top:20px}
 footer{
-  margin-top:90px;padding:25px 7%;border-top:1px solid #252525;
-  color:#777;font-size:12px;
+  margin-top:80px;border-top:1px solid var(--line);
+  padding:25px 7%;font-size:11px;color:#777;
 }
 @media(max-width:700px){
-  .palette{grid-template-columns:repeat(2,1fr)}
-  .swatch{height:190px}
-  .swatch:last-child{grid-column:span 2}
   main{margin-top:40px}
+  .controls{grid-template-columns:1fr}
+  .palette{grid-template-columns:repeat(2,1fr)}
+  .swatch{height:200px}
+  .swatch:last-child{grid-column:span 2}
 }
 </style>
 </head>
 <body>
+
 <header>
   <div class="logo">NEXUM<span>™</span></div>
-  <small>CREATIVE TOOLS / 001</small>
+  <div class="tag">CREATIVE TOOLS / 001</div>
 </header>
 
 <main>
   <h1>Color <span>Studio.</span></h1>
-  <p class="intro">
-    Encuentra combinaciones de color para tus próximos proyectos.
-    Genera, bloquea y copia tus paletas.
+  <p class="subtitle">
+    Construye paletas cromáticas con intención.
+    Explora armonías de color, conserva tus favoritos
+    y encuentra combinaciones para tus proyectos.
   </p>
 
-  <div class="controls">
-    <button class="primary" onclick="generatePalette()">
-      Generar paleta ↻
-    </button>
-    <button class="secondary" onclick="copyPalette()">
-      Copiar todos los colores
-    </button>
-  </div>
+  <section class="panel">
+    <div class="controls">
+      <div>
+        <label for="harmony">ARMONÍA CROMÁTICA</label>
+        <select id="harmony">
+          <option value="analogous">Análoga</option>
+          <option value="complementary">Complementaria</option>
+          <option value="triadic">Triádica</option>
+          <option value="split">Complementaria dividida</option>
+          <option value="mono">Monocromática</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="base">COLOR PRINCIPAL</label>
+        <div class="color-control">
+          <input type="color" id="base" value="#6FFF00">
+          <span class="color-value" id="baseValue">#6FFF00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="generate">Generar paleta ↻</button>
+      <button class="secondary" id="random">Color aleatorio</button>
+      <button class="secondary" id="copyAll">Copiar paleta</button>
+      <button class="secondary" id="download">Descargar .txt</button>
+    </div>
+  </section>
 
   <section class="palette" id="palette"></section>
+
   <p class="hint">
-    Consejo: bloquea los colores que quieras conservar y genera el resto.
-    También puedes pulsar un código HEX para copiarlo.
+    Selecciona un color para copiar su código HEX.
+    Bloquea los colores que quieras conservar antes de generar otra paleta.
   </p>
 </main>
 
 <footer>
-  NEXUM CREATIVE TOOLS · OPEN SOURCE · 2026
+  NEXUM CREATIVE TOOLS · OPEN SOURCE · VERSION 2.0
 </footer>
 
 <script>
-const palette = document.getElementById("palette");
-let colors = [];
-let locked = [false,false,false,false,false];
+const baseInput=document.getElementById("base");
+const harmonyInput=document.getElementById("harmony");
+const paletteElement=document.getElementById("palette");
+const baseValue=document.getElementById("baseValue");
 
-function randomColor(){
-  return "#" + Math.floor(Math.random()*16777215)
-    .toString(16).padStart(6,"0").toUpperCase();
+let colors=[];
+let locked=[false,false,false,false,false];
+
+function hexToRgb(hex){
+  return {
+    r:parseInt(hex.slice(1,3),16),
+    g:parseInt(hex.slice(3,5),16),
+    b:parseInt(hex.slice(5,7),16)
+  };
 }
 
-function generatePalette(){
-  colors = colors.length ? [...colors] :
-    Array.from({length:5},randomColor);
-
-  colors = colors.map((color,i)=>
-    locked[i] ? color : randomColor()
-  );
-
-  renderPalette();
+function rgbToHex(r,g,b){
+  return "#"+[r,g,b].map(v=>
+    Math.round(Math.max(0,Math.min(255,v)))
+    .toString(16).padStart(2,"0")
+  ).join("").toUpperCase();
 }
 
-function renderPalette(){
-  palette.innerHTML = "";
+function rgbToHsl(r,g,b){
+  r/=255;g/=255;b/=255;
+  const max=Math.max(r,g,b),min=Math.min(r,g,b);
+  let h,s,l=(max+min)/2;
 
-  colors.forEach((color,i)=>{
-    const item = document.createElement("div");
-    item.className = "swatch";
-    item.style.background = color;
+  if(max===min){h=0;s=0}
+  else{
+    const d=max-min;
+    s=l>.5?d/(2-max-min):d/(max+min);
+    switch(max){
+      case r:h=(g-b)/d+(g<b?6:0);break;
+      case g:h=(b-r)/d+2;break;
+      case b:h=(r-g)/d+4;break;
+    }
+    h*=60;
+  }
+  return {h,s:s*100,l:l*100};
+}
 
-    item.innerHTML = `
-      <div class="swatch-info">
-        <span class="hex">${color}</span>
-        <button class="lock" title="Bloquear color"
-          aria-label="Bloquear color ${color}">
-          ${locked[i] ? "🔒" : "🔓"}
-        </button>
-      </div>
-    `;
+function hslToHex(h,s,l){
+  h=((h%360)+360)%360;
+  s/=100;l/=100;
+  const c=(1-Math.abs(2*l-1))*s;
+  const x=c*(1-Math.abs((h/60)%2-1));
+  const m=l-c/2;
+  let r=0,g=0,b=0;
 
-    item.querySelector(".hex").style.cursor = "pointer";
-    item.querySelector(".hex").addEventListener("click",()=>{
-      navigator.clipboard.writeText(color);
-    });
+  if(h<60){r=c;g=x}
+  else if(h<120){r=x;g=c}
+  else if(h<180){g=c;b=x}
+  else if(h<240){g=x;b=c}
+  else if(h<300){r=x;b=c}
+  else{r=c;b=x}
 
-    item.querySelector(".lock").addEventListener("click",()=>{
-      locked[i] = !locked[i];
-      renderPalette();
-    });
+  return rgbToHex((r+m)*255,(g+m)*255,(b+m)*255);
+}
 
-    palette.appendChild(item);
+function createHarmony(hex,type){
+  const rgb=hexToRgb(hex);
+  const hsl=rgbToHsl(rgb.r,rgb.g,rgb.b);
+  const h=hsl.h,s=hsl.s,l=hsl.l;
+  let angles=[];
+
+  if(type==="analogous")angles=[-60,-30,0,30,60];
+  if(type==="complementary")angles=[0,180,0,180,0];
+  if(type==="triadic")angles=[0,120,240,0,120];
+  if(type==="split")angles=[0,150,210,0,150];
+  if(type==="mono")angles=[0,0,0,0,0];
+
+  return angles.map((angle,i)=>{
+    if(type==="mono"){
+      const lights=[Math.max(12,l-28),Math.max(20,l-14),l,
+        Math.min(85,l+14),Math.min(95,l+28)];
+      return hslToHex(h,s,lights[i]);
+    }
+    const saturation=type==="complementary"&&i>0?
+      Math.max(35,s-8):s;
+    return hslToHex(h+angle,saturation,l);
   });
 }
 
-async function copyPalette(){
+function render(){
+  paletteElement.innerHTML="";
+  colors.forEach((color,i)=>{
+    const card=document.createElement("article");
+    card.className="swatch";
+    card.style.background=color;
+
+    const info=document.createElement("div");
+    info.className="swatch-info";
+
+    const top=document.createElement("div");
+    top.className="swatch-top";
+
+    const hex=document.createElement("span");
+    hex.className="hex";
+    hex.textContent=color;
+    hex.title="Copiar código HEX";
+    hex.addEventListener("click",()=>copyText(color));
+
+    const lock=document.createElement("button");
+    lock.className="lock";
+    lock.textContent=locked[i]?"🔒":"🔓";
+    lock.title=locked[i]?"Desbloquear color":"Bloquear color";
+    lock.addEventListener("click",()=>{
+      locked[i]=!locked[i];
+      render();
+    });
+
+    const name=document.createElement("div");
+    name.className="color-name";
+    name.textContent=locked[i]?"COLOR BLOQUEADO":"COLOR "+(i+1);
+
+    top.append(hex,lock);
+    info.append(top,name);
+    card.append(info);
+    paletteElement.append(card);
+  });
+}
+
+function generate(){
+  const next=createHarmony(baseInput.value,harmonyInput.value);
+  colors=next.map((color,i)=>locked[i]&&colors[i]?colors[i]:color);
+  render();
+}
+
+function randomBase(){
+  const h=Math.floor(Math.random()*360);
+  baseInput.value=hslToHex(h,75,52);
+  updateBase();
+  generate();
+}
+
+function updateBase(){
+  baseValue.textContent=baseInput.value.toUpperCase();
+}
+
+async function copyText(text){
   try{
-    await navigator.clipboard.writeText(colors.join(", "));
-    alert("¡Paleta copiada!");
+    await navigator.clipboard.writeText(text);
+    alert("Color copiado: "+text);
   }catch(e){
-    alert("No se pudo copiar. Prueba desde una página segura.");
+    alert("No se pudo copiar automáticamente: "+text);
   }
 }
 
-generatePalette();
+document.getElementById("generate").addEventListener("click",generate);
+document.getElementById("random").addEventListener("click",randomBase);
+document.getElementById("copyAll").addEventListener("click",()=>{
+  copyText(colors.join("\n"));
+});
+document.getElementById("download").addEventListener("click",()=>{
+  const content="NEXUM COLOR STUDIO\n"+
+    "Armonía: "+harmonyInput.options[harmonyInput.selectedIndex].text+
+    "\n\n"+colors.join("\n");
+  const blob=new Blob([content],{type:"text/plain"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="nexum-color-palette.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+baseInput.addEventListener("input",()=>{
+  updateBase();
+  generate();
+});
+harmonyInput.addEventListener("change",generate);
+
+updateBase();
+generate();
 </script>
 </body>
 </html>
