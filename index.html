@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexum Color Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#090909;color:#f5f5f5;
+  font-family:Arial,sans-serif;min-height:100vh;
+}
+header{
+  padding:30px 7%;border-bottom:1px solid #252525;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:21px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#6fff00}
+header small{color:#888}
+main{max-width:1100px;margin:65px auto;padding:0 25px}
+h1{font-size:clamp(35px,6vw,65px);letter-spacing:-3px;margin:0 0 12px}
+h1 span{color:#6fff00}
+.intro{color:#999;line-height:1.6;margin-bottom:35px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+button{
+  border:0;padding:14px 20px;border-radius:7px;
+  cursor:pointer;font-weight:700;font-size:14px;
+}
+.primary{background:#6fff00;color:#090909}
+.secondary{background:#202020;color:white;border:1px solid #333}
+.palette{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:12px;
+}
+.swatch{
+  height:270px;border-radius:9px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  position:relative;
+}
+.swatch-info{
+  background:rgba(0,0,0,.75);padding:15px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.hex{font-weight:800;letter-spacing:1px}
+.lock{background:transparent;color:white;padding:5px}
+.swatch button{color:white}
+.hint{color:#777;font-size:13px;margin-top:25px}
+footer{
+  margin-top:90px;padding:25px 7%;border-top:1px solid #252525;
+  color:#777;font-size:12px;
+}
+@media(max-width:700px){
+  .palette{grid-template-columns:repeat(2,1fr)}
+  .swatch{height:190px}
+  .swatch:last-child{grid-column:span 2}
+  main{margin-top:40px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">NEXUM<span>™</span></div>
+  <small>CREATIVE TOOLS / 001</small>
+</header>
+
+<main>
+  <h1>Color <span>Studio.</span></h1>
+  <p class="intro">
+    Encuentra combinaciones de color para tus próximos proyectos.
+    Genera, bloquea y copia tus paletas.
+  </p>
+
+  <div class="controls">
+    <button class="primary" onclick="generatePalette()">
+      Generar paleta ↻
+    </button>
+    <button class="secondary" onclick="copyPalette()">
+      Copiar todos los colores
+    </button>
+  </div>
+
+  <section class="palette" id="palette"></section>
+  <p class="hint">
+    Consejo: bloquea los colores que quieras conservar y genera el resto.
+    También puedes pulsar un código HEX para copiarlo.
+  </p>
+</main>
+
+<footer>
+  NEXUM CREATIVE TOOLS · OPEN SOURCE · 2026
+</footer>
+
+<script>
+const palette = document.getElementById("palette");
+let colors = [];
+let locked = [false,false,false,false,false];
+
+function randomColor(){
+  return "#" + Math.floor(Math.random()*16777215)
+    .toString(16).padStart(6,"0").toUpperCase();
+}
+
+function generatePalette(){
+  colors = colors.length ? [...colors] :
+    Array.from({length:5},randomColor);
+
+  colors = colors.map((color,i)=>
+    locked[i] ? color : randomColor()
+  );
+
+  renderPalette();
+}
+
+function renderPalette(){
+  palette.innerHTML = "";
+
+  colors.forEach((color,i)=>{
+    const item = document.createElement("div");
+    item.className = "swatch";
+    item.style.background = color;
+
+    item.innerHTML = `
+      <div class="swatch-info">
+        <span class="hex">${color}</span>
+        <button class="lock" title="Bloquear color"
+          aria-label="Bloquear color ${color}">
+          ${locked[i] ? "🔒" : "🔓"}
+        </button>
+      </div>
+    `;
+
+    item.querySelector(".hex").style.cursor = "pointer";
+    item.querySelector(".hex").addEventListener("click",()=>{
+      navigator.clipboard.writeText(color);
+    });
+
+    item.querySelector(".lock").addEventListener("click",()=>{
+      locked[i] = !locked[i];
+      renderPalette();
+    });
+
+    palette.appendChild(item);
+  });
+}
+
+async function copyPalette(){
+  try{
+    await navigator.clipboard.writeText(colors.join(", "));
+    alert("¡Paleta copiada!");
+  }catch(e){
+    alert("No se pudo copiar. Prueba desde una página segura.");
+  }
+}
+
+generatePalette();
+</script>
+</body>
+</html>
